@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<meta name="referrer" content="no-referrer">
+<title>Verificar certificado</title>
+<style>
+  :root { --fundo:#f6f7f9; --cartao:#fff; --texto:#1b1f24; --suave:#5b6470; --borda:#d9dde3;
+          --ok:#13794b; --ok-fundo:#e6f4ec; --erro:#b42318; --erro-fundo:#fdecea; --aviso:#8a5a00; --aviso-fundo:#fff4dc; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fundo:#111418; --cartao:#1a1f25; --texto:#e7eaee; --suave:#9aa4b0; --borda:#2c333c;
+            --ok:#5fd39a; --ok-fundo:#13281d; --erro:#ff8a80; --erro-fundo:#2e1513; --aviso:#ffc65c; --aviso-fundo:#2c2310; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.4rem; margin:0 0 4px; }
+  p.sub { color:var(--suave); margin:0 0 20px; }
+  .cartao { background:var(--cartao); border:1px solid var(--borda); border-radius:10px; padding:16px; margin-bottom:16px; }
+  form { display:flex; gap:8px; flex-wrap:wrap; }
+  input[type=text] { flex:1 1 260px; padding:10px 12px; border:1px solid var(--borda); border-radius:8px;
+                     background:var(--fundo); color:var(--texto); font:inherit; font-family:ui-monospace, monospace; }
+  button { padding:10px 16px; border:0; border-radius:8px; background:var(--texto); color:var(--cartao); font:inherit; cursor:pointer; }
+  .status { padding:12px 14px; border-radius:8px; font-weight:600; }
+  .status.ok { background:var(--ok-fundo); color:var(--ok); }
+  .status.erro { background:var(--erro-fundo); color:var(--erro); }
+  .status.aviso { background:var(--aviso-fundo); color:var(--aviso); font-weight:500; margin-top:8px; }
+  dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 16px; margin:12px 0 0; }
+  dt { color:var(--suave); }
+  dd { margin:0; overflow-wrap:anywhere; }
+  .tabela { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:.92rem; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--borda); }
+  td.num { text-align:right; }
+  code { font-family:ui-monospace, monospace; font-size:.85em; overflow-wrap:anywhere; }
+  .solta { border:2px dashed var(--borda); border-radius:10px; padding:16px; text-align:center; color:var(--suave); }
+  .solta.ativa { border-color:var(--texto); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Verificar certificado</h1>
+  <p class="sub">Programa de Mentoria: horas complementares. A verificação acontece neste navegador; nenhum dado é enviado.</p>
+
+  <div class="cartao">
+    <form id="form">
+      <label for="codigo" hidden>Código do certificado</label>
+      <input id="codigo" type="text" placeholder="código do certificado (no PDF ou no QR code)" autocomplete="off" spellcheck="false">
+      <button type="submit">Verificar</button>
+    </form>
+  </div>
+
+  <div id="resultado" class="cartao" hidden>
+    <div id="status" class="status"></div>
+    <div id="avisos"></div>
+    <dl id="dados"></dl>
+    <div class="tabela"><table id="sessoes" hidden>
+      <thead><tr><th>Data</th><th>Minutos</th><th>Tipo</th><th>Temas</th><th>Sessão (hash)</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+
+  <div class="cartao">
+    <div id="solta" class="solta">Tem o PDF? Solte aqui o arquivo <code>credencial.json</code> anexado a ele (ou clique para escolher) para conferir também o nome e o código do participante.
+      <input id="arquivo" type="file" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</main>
+<script type="module" src="./verificar-pagina.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<meta name="referrer" content="no-referrer">
+<title>Como validamos as mentorias</title>
+<style>
+  :root { --fundo:#f6f7f9; --cartao:#fff; --texto:#1b1f24; --suave:#5b6470; --borda:#d9dde3; --acento:#1f4e8c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fundo:#111418; --cartao:#1a1f25; --texto:#e7eaee; --suave:#9aa4b0; --borda:#2c333c; --acento:#7fb0f0; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.5rem; margin:0 0 6px; }
+  h2 { font-size:1.08rem; margin:0 0 6px; }
+  p.sub { color:var(--suave); margin:0 0 20px; }
+  ol { padding-left:0; list-style:none; display:grid; gap:12px; margin:0; counter-reset:passo; }
+  li { background:var(--cartao); border:1px solid var(--borda); border-radius:10px; padding:14px 16px; counter-increment:passo; }
+  li h2::before { content: counter(passo) ". "; color:var(--acento); }
+  li p { margin:0; }
+  .nota { color:var(--suave); font-size:.92rem; margin-top:20px; }
+  a { color:var(--acento); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Como validamos as mentorias</h1>
+  <p class="sub">Be My Mentor: mentoria entre estudantes. Cada certificado soma sessões que passaram por estas etapas.</p>
+  <ol>
+    <li><h2>Consentimento dos dois participantes</h2>
+      <p>Mentor e mentorado têm cadastro e aceitam os termos antes de qualquer gravação. A outra pessoa da sessão
+      confirma que participou; sem essa confirmação, a gravação não é analisada.</p></li>
+    <li><h2>Gravação da sessão inteira</h2>
+      <p>A conversa é gravada do começo ao fim e enviada à equipe. A data, os participantes e o assunto ficam
+      registrados junto com a gravação.</p></li>
+    <li><h2>Transcrição e identificação de quem fala</h2>
+      <p>A gravação é transcrita em equipamento próprio, que não envia o conteúdo a terceiros. A voz serve só para
+      separar quem fala dentro daquela sessão; não guardamos perfil de voz.</p></li>
+    <li><h2>Análise por critérios</h2>
+      <p>Cada sessão é conferida contra critérios objetivos (duração mínima de 20 minutos de conversa válida, fala
+      real, participação dos dois ao longo da sessão, sinais de gravação cortada) e de conteúdo (orientação com um
+      objetivo, tema que contribui para a formação, foco, conduta). Cada conclusão vem com um trecho literal e o
+      horário em que aparece na gravação.</p></li>
+    <li><h2>Revisão humana</h2>
+      <p>Toda sessão aprovada passa por um último check da equipe, e os casos duvidosos são revisados por ela, que
+      aprova, ajusta os minutos ou recusa, com o motivo registrado. Sessões que não cumprem os critérios objetivos
+      (por exemplo, menos de 20 minutos de conversa) são descartadas, e a pessoa pode pedir revisão humana. Nenhuma
+      sanção por conduta é decidida só pela análise automática.</p></li>
+    <li><h2>Conduta e fraude</h2>
+      <p>Gravação combinada sem mentoria, áudio manipulado ou ofensa levam à abertura de um caso, com prazo para a
+      pessoa se defender. Na primeira fraude confirmada, a sessão é recusada e a pessoa recebe advertência; na
+      segunda, é banida e não recebe mais certificados. Certificados com sessões fraudulentas são revogados.</p></li>
+    <li><h2>Soma e certificado</h2>
+      <p>Só entram sessões aprovadas, cada uma em um único certificado. O certificado traz horas inteiras; os minutos
+      que sobram passam para o próximo. Ele lista cada sessão (data, minutos, tipo, temas e o identificador da
+      sessão), é assinado digitalmente pela Be My Mentor e registrado com carimbo de tempo (OpenTimestamps).</p></li>
+    <li><h2>Verificação</h2>
+      <p>Qualquer pessoa confere um certificado nesta página de verificação pelo QR code ou pelo código: a assinatura,
+      se foi revogado e as sessões que o compõem. Nome do participante e conteúdo das conversas não ficam públicos.</p></li>
+  </ol>
+  <p class="nota">A instituição de ensino do participante decide se aceita as horas e em qual categoria.
+    <a href="./">Verificar um certificado</a></p>
+</main>
+</body>
+</html>
